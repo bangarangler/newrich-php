@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   api:
     image: php:8.2-cli
@@ -13,16 +11,21 @@ services:
     networks:
       - challenge-network
 
-  challenge:
+  backend:
     image: php:8.2-cli
-    container_name: coding-challenge-app
+    container_name: coding-challenge-backend
     volumes:
-      - ./challenge:/app
+      - ./:/app
     working_dir: /app
+    ports:
+      - "8080:8080"
+    environment:
+      UPSTREAM_API_URL: http://api:8000
     networks:
       - challenge-network
     depends_on:
       - api
+    command: php -S 0.0.0.0:8080 -t /app/public
 
 networks:
   challenge-network:
