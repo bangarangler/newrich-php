@@ -6,7 +6,7 @@
         "php": "^8.2"
     },
     "require-dev": {
-        "pestphp/pest": "^2.0",
+        "phpunit/phpunit": "^10.5",
         "squizlabs/php_codesniffer": "^3.7",
         "phpstan/phpstan": "^1.10"
     },
@@ -23,13 +23,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true,
-        "allow-plugins": {
-            "pestphp/pest-plugin": true
-        }
+        "sort-packages": true
     },
     "scripts": {
-        "test": "pest",
+        "test": "phpunit",
         "lint": "phpcs",
         "lint:fix": "phpcbf",
         "analyse": "phpstan analyse",
