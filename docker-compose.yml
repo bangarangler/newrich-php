@@ -12,7 +12,7 @@ services:
       - challenge-network
 
   backend:
-    image: php:8.2-cli
+    image: composer:2
     container_name: coding-challenge-backend
     volumes:
       - ./:/app
@@ -25,7 +25,24 @@ services:
       - challenge-network
     depends_on:
       - api
-    command: php -S 0.0.0.0:8080 -t /app/public
+    entrypoint: []
+    command: sh -lc "composer install && php -S 0.0.0.0:8080 -t /app/public"
+
+  frontend:
+    image: node:20
+    container_name: coding-challenge-frontend
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    environment:
+      BACKEND_PROXY_TARGET: http://backend:8080
+    networks:
+      - challenge-network
+    depends_on:
+      - backend
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0"
 
 networks:
   challenge-network:
